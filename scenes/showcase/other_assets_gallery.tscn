@@ -1,0 +1,373 @@
+[gd_scene load_steps=23 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/dark_tiles_16.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/items_sheet.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_top.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_hp.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_hp_fill.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue_frame.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_normal.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_hover.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pressed.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_xp.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_coin.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_potion.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_soul.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_bar_back.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_bar_fill.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_bar_frame.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_divider.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_logo.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/ui/title_logo.png" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/props/memory_flame.tscn" id="g_flame"]
+[ext_resource type="PackedScene" path="res://scenes/props/echo_object.tscn" id="g_echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/name_plate.tscn" id="g_plate"]
+
+[node name="OtherAssetsGallery" type="Node2D"]
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 0
+offset_top = -60
+offset_right = 1800
+offset_bottom = -10
+theme_override_font_sizes/font_size = 18
+text = "OTHER ASSETS - tiles, items and UI art. All are plain PNG files in assets/; select a Sprite2D and change Texture in the Inspector, or edit the PNG itself."
+
+[node name="DarkTiles16" type="Sprite2D" parent="."]
+position = Vector2(0, 40)
+scale = Vector2(3, 3)
+texture = ExtResource("1")
+centered = false
+texture_filter = 1
+
+[node name="L_tiles" type="Label" parent="."]
+offset_left = 0
+offset_top = 245
+offset_right = 576
+offset_bottom = 269
+theme_override_font_sizes/font_size = 14
+text = "assets/tiles/dark_tiles_16.png (16px tiles, 3x)"
+horizontal_alignment = 1
+
+[node name="ItemsSheet" type="Sprite2D" parent="."]
+position = Vector2(640, 40)
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+centered = false
+texture_filter = 1
+
+[node name="L_items" type="Label" parent="."]
+offset_left = 640
+offset_top = 300
+offset_right = 1152
+offset_bottom = 324
+theme_override_font_sizes/font_size = 14
+text = "assets/sprites/items_sheet.png (2x)"
+horizontal_alignment = 1
+
+[node name="UI_hud_top" type="Sprite2D" parent="."]
+position = Vector2(0, 400)
+scale = Vector2(0.278, 0.278)
+texture = ExtResource("3")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_top" type="Label" parent="."]
+offset_left = 0
+offset_top = 444.804
+offset_right = 380
+offset_bottom = 468.804
+theme_override_font_sizes/font_size = 12
+text = "hud_top.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_hp" type="Sprite2D" parent="."]
+position = Vector2(410, 400)
+scale = Vector2(0.371, 0.371)
+texture = ExtResource("4")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_hp" type="Label" parent="."]
+offset_left = 410
+offset_top = 453.727
+offset_right = 790
+offset_bottom = 477.727
+theme_override_font_sizes/font_size = 12
+text = "hud_hp.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_hp_fill" type="Sprite2D" parent="."]
+position = Vector2(820, 400)
+scale = Vector2(0.706, 0.706)
+texture = ExtResource("5")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_hp_fill" type="Label" parent="."]
+offset_left = 820
+offset_top = 430.134
+offset_right = 1200
+offset_bottom = 454.134
+theme_override_font_sizes/font_size = 12
+text = "hud_hp_fill.png"
+horizontal_alignment = 1
+
+[node name="UI_dialogue_frame" type="Sprite2D" parent="."]
+position = Vector2(1230, 400)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("6")
+centered = false
+texture_filter = 1
+
+[node name="L_dialogue_frame" type="Label" parent="."]
+offset_left = 1230
+offset_top = 530.803
+offset_right = 1610
+offset_bottom = 554.803
+theme_override_font_sizes/font_size = 12
+text = "dialogue_frame.png"
+horizontal_alignment = 1
+
+[node name="UI_btn_normal" type="Sprite2D" parent="."]
+position = Vector2(1640, 400)
+scale = Vector2(2, 2)
+texture = ExtResource("7")
+centered = false
+texture_filter = 1
+
+[node name="L_btn_normal" type="Label" parent="."]
+offset_left = 1640
+offset_top = 484
+offset_right = 1784
+offset_bottom = 508
+theme_override_font_sizes/font_size = 12
+text = "btn_normal.png"
+horizontal_alignment = 1
+
+[node name="UI_btn_hover" type="Sprite2D" parent="."]
+position = Vector2(0, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("8")
+centered = false
+texture_filter = 1
+
+[node name="L_btn_hover" type="Label" parent="."]
+offset_left = 0
+offset_top = 660.803
+offset_right = 144
+offset_bottom = 684.803
+theme_override_font_sizes/font_size = 12
+text = "btn_hover.png"
+horizontal_alignment = 1
+
+[node name="UI_btn_pressed" type="Sprite2D" parent="."]
+position = Vector2(174, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("9")
+centered = false
+texture_filter = 1
+
+[node name="L_btn_pressed" type="Label" parent="."]
+offset_left = 174
+offset_top = 660.803
+offset_right = 318
+offset_bottom = 684.803
+theme_override_font_sizes/font_size = 12
+text = "btn_pressed.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_icon_xp" type="Sprite2D" parent="."]
+position = Vector2(348, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("10")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_icon_xp" type="Label" parent="."]
+offset_left = 348
+offset_top = 700.803
+offset_right = 488
+offset_bottom = 724.803
+theme_override_font_sizes/font_size = 12
+text = "hud_icon_xp.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_icon_coin" type="Sprite2D" parent="."]
+position = Vector2(518, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("11")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_icon_coin" type="Label" parent="."]
+offset_left = 518
+offset_top = 700.803
+offset_right = 658
+offset_bottom = 724.803
+theme_override_font_sizes/font_size = 12
+text = "hud_icon_coin.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_icon_potion" type="Sprite2D" parent="."]
+position = Vector2(688, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("12")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_icon_potion" type="Label" parent="."]
+offset_left = 688
+offset_top = 708.803
+offset_right = 828
+offset_bottom = 732.803
+theme_override_font_sizes/font_size = 12
+text = "hud_icon_potion.png"
+horizontal_alignment = 1
+
+[node name="UI_hud_icon_soul" type="Sprite2D" parent="."]
+position = Vector2(858, 576.803)
+scale = Vector2(2, 2)
+texture = ExtResource("13")
+centered = false
+texture_filter = 1
+
+[node name="L_hud_icon_soul" type="Label" parent="."]
+offset_left = 858
+offset_top = 708.803
+offset_right = 998
+offset_bottom = 732.803
+theme_override_font_sizes/font_size = 12
+text = "hud_icon_soul.png"
+horizontal_alignment = 1
+
+[node name="UI_loading_bar_back" type="Sprite2D" parent="."]
+position = Vector2(1028, 576.803)
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("14")
+centered = false
+texture_filter = 1
+
+[node name="L_loading_bar_back" type="Label" parent="."]
+offset_left = 1028
+offset_top = 628.716
+offset_right = 1408
+offset_bottom = 652.716
+theme_override_font_sizes/font_size = 12
+text = "loading_bar_back.png"
+horizontal_alignment = 1
+
+[node name="UI_loading_bar_fill" type="Sprite2D" parent="."]
+position = Vector2(0, 754.803)
+scale = Vector2(0.99, 0.99)
+texture = ExtResource("15")
+centered = false
+texture_filter = 1
+
+[node name="L_loading_bar_fill" type="Label" parent="."]
+offset_left = 0
+offset_top = 786.512
+offset_right = 380
+offset_bottom = 810.512
+theme_override_font_sizes/font_size = 12
+text = "loading_bar_fill.png"
+horizontal_alignment = 1
+
+[node name="UI_loading_bar_frame" type="Sprite2D" parent="."]
+position = Vector2(410, 754.803)
+scale = Vector2(0.826, 0.826)
+texture = ExtResource("16")
+centered = false
+texture_filter = 1
+
+[node name="L_loading_bar_frame" type="Label" parent="."]
+offset_left = 410
+offset_top = 806.716
+offset_right = 790
+offset_bottom = 830.716
+theme_override_font_sizes/font_size = 12
+text = "loading_bar_frame.png"
+horizontal_alignment = 1
+
+[node name="UI_loading_divider" type="Sprite2D" parent="."]
+position = Vector2(820, 754.803)
+texture = ExtResource("17")
+centered = false
+texture_filter = 1
+
+[node name="L_loading_divider" type="Label" parent="."]
+offset_left = 820
+offset_top = 813.803
+offset_right = 1090
+offset_bottom = 837.803
+theme_override_font_sizes/font_size = 12
+text = "loading_divider.png"
+horizontal_alignment = 1
+
+[node name="UI_loading_logo" type="Sprite2D" parent="."]
+position = Vector2(1120, 754.803)
+scale = Vector2(0.639, 0.639)
+texture = ExtResource("18")
+centered = false
+texture_filter = 1
+
+[node name="L_loading_logo" type="Label" parent="."]
+offset_left = 1120
+offset_top = 958.803
+offset_right = 1453.546
+offset_bottom = 982.803
+theme_override_font_sizes/font_size = 12
+text = "loading_logo.png"
+horizontal_alignment = 1
+
+[node name="UI_title_logo" type="Sprite2D" parent="."]
+position = Vector2(0, 1004.803)
+scale = Vector2(0.239, 0.239)
+texture = ExtResource("19")
+centered = false
+texture_filter = 1
+
+[node name="L_title_logo" type="Label" parent="."]
+offset_left = 0
+offset_top = 1208.803
+offset_right = 348.325
+offset_bottom = 1232.803
+theme_override_font_sizes/font_size = 12
+text = "title_logo.png"
+horizontal_alignment = 1
+
+[node name="Prop_MemoryFlame" parent="." instance=ExtResource("g_flame")]
+position = Vector2(700, 1380)
+
+[node name="L_memory_flame" type="Label" parent="."]
+offset_left = 580
+offset_top = 1390
+offset_right = 820
+offset_bottom = 1414
+theme_override_font_sizes/font_size = 12
+text = "scenes/props/memory_flame.tscn (blue flame = memory fragment)"
+horizontal_alignment = 1
+
+[node name="Prop_EchoObject" parent="." instance=ExtResource("g_echo")]
+position = Vector2(1000, 1380)
+
+[node name="L_echo_object" type="Label" parent="."]
+offset_left = 880
+offset_top = 1390
+offset_right = 1120
+offset_bottom = 1414
+theme_override_font_sizes/font_size = 12
+text = "scenes/props/echo_object.tscn (Grave Echo, shrine, key)"
+horizontal_alignment = 1
+
+[node name="Prop_NamePlate" parent="." instance=ExtResource("g_plate")]
+position = Vector2(1300, 1330)
+
+[node name="L_name_plate" type="Label" parent="."]
+offset_left = 1180
+offset_top = 1390
+offset_right = 1420
+offset_bottom = 1414
+theme_override_font_sizes/font_size = 12
+text = "scenes/props/name_plate.tscn (name + [E] prompt)"
+horizontal_alignment = 1

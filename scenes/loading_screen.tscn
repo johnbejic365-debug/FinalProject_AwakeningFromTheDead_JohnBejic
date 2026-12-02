@@ -1,0 +1,384 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://scripts/loading_screen.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/loading_screen.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/undead_warrior_sheet.png" id="4_sheet"]
+[ext_resource type="Texture2D" path="res://assets/ui/loading_bar_fill.png" id="7_fill"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSerifCondensed-Bold.ttf" id="9_font"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.35, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0, 0, 0, 0.7, 0, 0, 0, 0.3, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_shadow"]
+gradient = SubResource("Gradient_shadow")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_embers"]
+offsets = PackedFloat32Array(0, 0.15, 0.7, 1)
+colors = PackedColorArray(1, 0.5, 0.2, 0, 1, 0.5, 0.18, 1, 1, 0.25, 0.1, 0.8, 0.8, 0.1, 0.1, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = ExtResource("9_font")
+spacing_glyph = 2
+
+[sub_resource type="FontVariation" id="FontVariation_small"]
+base_font = ExtResource("9_font")
+spacing_glyph = 1
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_0"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_1"]
+atlas = ExtResource("4_sheet")
+region = Rect2(256, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_2"]
+atlas = ExtResource("4_sheet")
+region = Rect2(512, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_3"]
+atlas = ExtResource("4_sheet")
+region = Rect2(768, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_4"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1024, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_5"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1280, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_6"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1536, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_idle_7"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1792, 0, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_0"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_1"]
+atlas = ExtResource("4_sheet")
+region = Rect2(256, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_2"]
+atlas = ExtResource("4_sheet")
+region = Rect2(512, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_3"]
+atlas = ExtResource("4_sheet")
+region = Rect2(768, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_4"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1024, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_5"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1280, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_6"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1536, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_walk_7"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1792, 163, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_0"]
+atlas = ExtResource("4_sheet")
+region = Rect2(0, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_1"]
+atlas = ExtResource("4_sheet")
+region = Rect2(256, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_2"]
+atlas = ExtResource("4_sheet")
+region = Rect2(512, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_3"]
+atlas = ExtResource("4_sheet")
+region = Rect2(768, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_4"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1024, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_5"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1280, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_6"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1536, 326, 256, 163)
+
+[sub_resource type="AtlasTexture" id="Atlas_run_7"]
+atlas = ExtResource("4_sheet")
+region = Rect2(1792, 326, 256, 163)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hero"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_idle_7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_walk_7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_run_7")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MoonGlow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.45, 0.6, 1, 0.28)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(387, 103)
+scale = Vector2(1.1, 1.1)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="TorchGlow" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 0.5, 0.15, 0.5)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(127, 196)
+scale = Vector2(0.55, 0.55)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="Hero" type="Node2D" parent="."]
+visible = false
+position = Vector2(312, 454)
+
+[node name="Shadow" type="Sprite2D" parent="Hero"]
+position = Vector2(0, 2)
+scale = Vector2(0.42, 0.08)
+texture = SubResource("GradientTexture2D_shadow")
+
+[node name="HeroGlow" type="Sprite2D" parent="Hero"]
+unique_name_in_owner = true
+modulate = Color(0.9, 0.12, 0.18, 0.34)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(0, -90)
+scale = Vector2(0.8, 1.15)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="HeroSprite" type="AnimatedSprite2D" parent="Hero"]
+unique_name_in_owner = true
+texture_filter = 1
+modulate = Color(0.92, 0.86, 1, 1)
+scale = Vector2(1.2, 1.2)
+sprite_frames = SubResource("SpriteFrames_hero")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -75.5)
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(480, 548)
+amount = 46
+lifetime = 9.0
+preprocess = 9.0
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(500, 4)
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(8, -9)
+initial_velocity_min = 8.0
+initial_velocity_max = 30.0
+scale_amount_min = 1.0
+scale_amount_max = 2.2
+color_ramp = SubResource("Gradient_embers")
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AreaLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 281.0
+offset_top = 424.0
+offset_right = 681.0
+offset_bottom = 442.0
+theme_override_colors/font_color = Color(0.86, 0.22, 0.27, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("FontVariation_small")
+theme_override_font_sizes/font_size = 11
+text = "AREA NAME"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadingLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 281.0
+offset_top = 447.0
+offset_right = 681.0
+offset_bottom = 477.0
+theme_override_colors/font_color = Color(0.8, 0.82, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("FontVariation_title")
+theme_override_font_sizes/font_size = 20
+text = "LOADING..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LoadingBar" type="TextureProgressBar" parent="Hud"]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 0
+offset_left = 272.3
+offset_top = 481.4
+offset_right = 992.3
+offset_bottom = 515.4
+scale = Vector2(0.5745, 0.5745)
+value = 60.0
+texture_progress = ExtResource("7_fill")
+
+[node name="TipLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 181.0
+offset_top = 402.0
+offset_right = 781.0
+offset_bottom = 420.0
+theme_override_colors/font_color = Color(0.72, 0.75, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = SubResource("FontVariation_small")
+theme_override_font_sizes/font_size = 11
+text = "SOME SOULS NEVER TRULY DIE..."
+horizontal_alignment = 1
+vertical_alignment = 1

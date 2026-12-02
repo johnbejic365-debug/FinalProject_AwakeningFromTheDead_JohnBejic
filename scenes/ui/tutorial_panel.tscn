@@ -1,0 +1,123 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSerifCondensed-Bold.ttf" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue_frame.png" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="bar_bg"]
+bg_color = Color(0.06, 0.04, 0.09, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.5, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(0.78, 0.18, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="bar_fill_done"]
+bg_color = Color(0.45, 0.9, 0.5, 1)
+
+[node name="TutorialLayer" type="CanvasLayer"]
+layer = 6
+
+[node name="Panel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 206.0
+offset_top = 128.0
+offset_right = 754.0
+offset_bottom = 310.864
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_right = 548.0
+offset_bottom = 182.864
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 2
+
+[node name="Title" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 89.667
+offset_top = 57.853
+offset_right = 470.16700000000003
+offset_bottom = 77.85300000000001
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.86, 0.87, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0, 0.06, 0.95)
+theme_override_constants/line_separation = 3
+theme_override_constants/outline_size = 3
+theme_override_fonts/bold_font = ExtResource("1")
+theme_override_fonts/normal_font = ExtResource("1")
+theme_override_font_sizes/bold_font_size = 15
+theme_override_font_sizes/normal_font_size = 15
+bbcode_enabled = true
+text = "TUTORIAL 1/9 [color=#e8222e]- MOVE[/color]"
+fit_content = false
+scroll_active = false
+
+[node name="Body" type="RichTextLabel" parent="Panel"]
+layout_mode = 0
+offset_left = 89.667
+offset_top = 78.853
+offset_right = 470.16700000000003
+offset_bottom = 136.853
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.86, 0.87, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0, 0.06, 0.95)
+theme_override_constants/line_separation = 3
+theme_override_constants/outline_size = 3
+theme_override_fonts/bold_font = ExtResource("1")
+theme_override_fonts/normal_font = ExtResource("1")
+theme_override_font_sizes/bold_font_size = 13
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+text = "Walk with [b]A[/b] / [b]D[/b] or the arrow keys."
+fit_content = false
+scroll_active = false
+
+[node name="Hint" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 300.167
+offset_top = 135.0
+offset_right = 470.167
+offset_bottom = 151.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.87, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0, 0.06, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("1")
+theme_override_font_sizes/font_size = 12
+text = "[ T ] Skip tutorial"
+horizontal_alignment = 2
+
+[node name="Bar" type="ProgressBar" parent="Panel"]
+layout_mode = 0
+offset_left = 91.667
+offset_top = 139.0
+offset_right = 291.667
+offset_bottom = 146.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_bg")
+theme_override_styles/fill = SubResource("bar_fill")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+
+[node name="BarDone" type="ProgressBar" parent="Panel"]
+visible = false
+layout_mode = 0
+offset_left = 91.667
+offset_top = 139.0
+offset_right = 291.667
+offset_bottom = 146.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_bg")
+theme_override_styles/fill = SubResource("bar_fill_done")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false

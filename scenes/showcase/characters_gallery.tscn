@@ -1,0 +1,348 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/undead_warrior.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/village_guard.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/lysa.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/characters/nino.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elder_marlock.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/characters/miles.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/characters/skeleton.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/characters/zombie.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slime.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grave_slime.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghoul.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/characters/bone_archer.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/characters/wraith.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/characters/undead_knight.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/characters/necromancer.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grave_king.tscn" id="16"]
+
+[node name="CharactersGallery" type="Node2D"]
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 20
+offset_top = -70
+offset_right = 1900
+offset_bottom = -10
+theme_override_font_sizes/font_size = 18
+text = "CHARACTER GALLERY - every character is a real scene in scenes/characters/. Select a character, right-click > Open in Editor, then select Animated > SpriteFrames panel to edit frames, fps, loop. Those edits change the game."
+
+[node name="undead_warrior" parent="." instance=ExtResource("1")]
+position = Vector2(200, 260)
+
+[node name="GroundLine_undead_warrior" type="ColorRect" parent="."]
+offset_left = 60
+offset_top = 260
+offset_right = 340
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_undead_warrior" type="Label" parent="."]
+offset_left = 50
+offset_top = 268
+offset_right = 350
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Undead Warrior (player)  [Player]"
+horizontal_alignment = 1
+
+[node name="village_guard" parent="." instance=ExtResource("2")]
+position = Vector2(520, 260)
+
+[node name="GroundLine_village_guard" type="ColorRect" parent="."]
+offset_left = 380
+offset_top = 260
+offset_right = 660
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_village_guard" type="Label" parent="."]
+offset_left = 370
+offset_top = 268
+offset_right = 670
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Village Guard  [NPCs]"
+horizontal_alignment = 1
+
+[node name="lysa" parent="." instance=ExtResource("3")]
+position = Vector2(840, 260)
+
+[node name="GroundLine_lysa" type="ColorRect" parent="."]
+offset_left = 700
+offset_top = 260
+offset_right = 980
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_lysa" type="Label" parent="."]
+offset_left = 690
+offset_top = 268
+offset_right = 990
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Lysa  [NPCs]"
+horizontal_alignment = 1
+
+[node name="nino" parent="." instance=ExtResource("4")]
+position = Vector2(1160, 260)
+
+[node name="GroundLine_nino" type="ColorRect" parent="."]
+offset_left = 1020
+offset_top = 260
+offset_right = 1300
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_nino" type="Label" parent="."]
+offset_left = 1010
+offset_top = 268
+offset_right = 1310
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Nino the Merchant  [NPCs]"
+horizontal_alignment = 1
+
+[node name="elder_marlock" parent="." instance=ExtResource("5")]
+position = Vector2(1480, 260)
+
+[node name="GroundLine_elder_marlock" type="ColorRect" parent="."]
+offset_left = 1340
+offset_top = 260
+offset_right = 1620
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_elder_marlock" type="Label" parent="."]
+offset_left = 1330
+offset_top = 268
+offset_right = 1630
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Elder Marlock  [NPCs]"
+horizontal_alignment = 1
+
+[node name="miles" parent="." instance=ExtResource("6")]
+position = Vector2(1800, 260)
+
+[node name="GroundLine_miles" type="ColorRect" parent="."]
+offset_left = 1660
+offset_top = 260
+offset_right = 1940
+offset_bottom = 262
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_miles" type="Label" parent="."]
+offset_left = 1650
+offset_top = 268
+offset_right = 1950
+offset_bottom = 292
+theme_override_font_sizes/font_size = 14
+text = "Miles the Great  [NPCs]"
+horizontal_alignment = 1
+
+[node name="skeleton" parent="." instance=ExtResource("7")]
+position = Vector2(200, 640)
+
+[node name="GroundLine_skeleton" type="ColorRect" parent="."]
+offset_left = 60
+offset_top = 640
+offset_right = 340
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_skeleton" type="Label" parent="."]
+offset_left = 50
+offset_top = 648
+offset_right = 350
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Skeleton  [Enemies]"
+horizontal_alignment = 1
+
+[node name="zombie" parent="." instance=ExtResource("8")]
+position = Vector2(520, 640)
+
+[node name="GroundLine_zombie" type="ColorRect" parent="."]
+offset_left = 380
+offset_top = 640
+offset_right = 660
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_zombie" type="Label" parent="."]
+offset_left = 370
+offset_top = 648
+offset_right = 670
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Zombie  [Enemies]"
+horizontal_alignment = 1
+
+[node name="slime" parent="." instance=ExtResource("9")]
+position = Vector2(840, 640)
+
+[node name="GroundLine_slime" type="ColorRect" parent="."]
+offset_left = 700
+offset_top = 640
+offset_right = 980
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_slime" type="Label" parent="."]
+offset_left = 690
+offset_top = 648
+offset_right = 990
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Slime  [Enemies]"
+horizontal_alignment = 1
+
+[node name="grave_slime" parent="." instance=ExtResource("10")]
+position = Vector2(1160, 640)
+
+[node name="GroundLine_grave_slime" type="ColorRect" parent="."]
+offset_left = 1020
+offset_top = 640
+offset_right = 1300
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_grave_slime" type="Label" parent="."]
+offset_left = 1010
+offset_top = 648
+offset_right = 1310
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Grave Slime  [Enemies]"
+horizontal_alignment = 1
+
+[node name="ghoul" parent="." instance=ExtResource("11")]
+position = Vector2(1480, 640)
+
+[node name="GroundLine_ghoul" type="ColorRect" parent="."]
+offset_left = 1340
+offset_top = 640
+offset_right = 1620
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_ghoul" type="Label" parent="."]
+offset_left = 1330
+offset_top = 648
+offset_right = 1630
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Ghoul  [Enemies]"
+horizontal_alignment = 1
+
+[node name="bone_archer" parent="." instance=ExtResource("12")]
+position = Vector2(1800, 640)
+
+[node name="GroundLine_bone_archer" type="ColorRect" parent="."]
+offset_left = 1660
+offset_top = 640
+offset_right = 1940
+offset_bottom = 642
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_bone_archer" type="Label" parent="."]
+offset_left = 1650
+offset_top = 648
+offset_right = 1950
+offset_bottom = 672
+theme_override_font_sizes/font_size = 14
+text = "Bone Archer  [Enemies]"
+horizontal_alignment = 1
+
+[node name="wraith" parent="." instance=ExtResource("13")]
+position = Vector2(200, 1020)
+
+[node name="GroundLine_wraith" type="ColorRect" parent="."]
+offset_left = 60
+offset_top = 1020
+offset_right = 340
+offset_bottom = 1022
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_wraith" type="Label" parent="."]
+offset_left = 50
+offset_top = 1028
+offset_right = 350
+offset_bottom = 1052
+theme_override_font_sizes/font_size = 14
+text = "Wraith  [Enemies]"
+horizontal_alignment = 1
+
+[node name="undead_knight" parent="." instance=ExtResource("14")]
+position = Vector2(520, 1020)
+
+[node name="GroundLine_undead_knight" type="ColorRect" parent="."]
+offset_left = 380
+offset_top = 1020
+offset_right = 660
+offset_bottom = 1022
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_undead_knight" type="Label" parent="."]
+offset_left = 370
+offset_top = 1028
+offset_right = 670
+offset_bottom = 1052
+theme_override_font_sizes/font_size = 14
+text = "Undead Knight  [Enemies]"
+horizontal_alignment = 1
+
+[node name="necromancer" parent="." instance=ExtResource("15")]
+position = Vector2(840, 1020)
+
+[node name="GroundLine_necromancer" type="ColorRect" parent="."]
+offset_left = 700
+offset_top = 1020
+offset_right = 980
+offset_bottom = 1022
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_necromancer" type="Label" parent="."]
+offset_left = 690
+offset_top = 1028
+offset_right = 990
+offset_bottom = 1052
+theme_override_font_sizes/font_size = 14
+text = "Necromancer  [Enemies]"
+horizontal_alignment = 1
+
+[node name="grave_king" parent="." instance=ExtResource("16")]
+position = Vector2(1160, 1020)
+
+[node name="GroundLine_grave_king" type="ColorRect" parent="."]
+offset_left = 1020
+offset_top = 1020
+offset_right = 1300
+offset_bottom = 1022
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Name_grave_king" type="Label" parent="."]
+offset_left = 1010
+offset_top = 1028
+offset_right = 1310
+offset_bottom = 1052
+theme_override_font_sizes/font_size = 14
+text = "Grave King (boss)  [Boss]"
+horizontal_alignment = 1

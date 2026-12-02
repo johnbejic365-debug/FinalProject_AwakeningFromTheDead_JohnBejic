@@ -1,0 +1,176 @@
+[gd_resource type="Resource" load_steps=87 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_assets.gd" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/arena_ambience.mp3" id="2_arena_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/arrow_shot.mp3" id="3_arrow_shot"]
+[ext_resource type="AudioStream" path="res://assets/audio/castle_ambience.mp3" id="4_castle_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/cave_ambience.mp3" id="5_cave_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/checkpoint.wav" id="6_checkpoint"]
+[ext_resource type="AudioStream" path="res://assets/audio/coin_drop.mp3" id="7_coin_drop"]
+[ext_resource type="AudioStream" path="res://assets/audio/dark_ambience.wav" id="8_dark_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/ending_peaceful_ambience.mp3" id="9_ending_peaceful_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemy_defeat.wav" id="10_enemy_defeat"]
+[ext_resource type="AudioStream" path="res://assets/audio/enemy_sword_slash.mp3" id="11_enemy_sword_slash"]
+[ext_resource type="AudioStream" path="res://assets/audio/forest_ambience.mp3" id="12_forest_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/ghoul_attack.wav" id="13_ghoul_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/ghoul_growl.wav" id="14_ghoul_growl"]
+[ext_resource type="AudioStream" path="res://assets/audio/grave_king_attack.mp3" id="15_grave_king_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/graveyard_ambience.mp3" id="16_graveyard_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/heavy_attack.mp3" id="17_heavy_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/item_pickup.wav" id="18_item_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/loading_music.mp3" id="19_loading_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/magic_cast.wav" id="20_magic_cast"]
+[ext_resource type="AudioStream" path="res://assets/audio/necromancer_laugh.mp3" id="21_necromancer_laugh"]
+[ext_resource type="AudioStream" path="res://assets/audio/necromancer_whisper.mp3" id="22_necromancer_whisper"]
+[ext_resource type="AudioStream" path="res://assets/audio/pickup.wav" id="23_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_death.mp3" id="24_player_death"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_death_voice.mp3" id="25_player_death_voice"]
+[ext_resource type="AudioStream" path="res://assets/audio/player_heavy_attack.mp3" id="26_player_heavy_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/skeleton_rattle.wav" id="27_skeleton_rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/slime_squelch.mp3" id="28_slime_squelch"]
+[ext_resource type="AudioStream" path="res://assets/audio/soul_slash.mp3" id="29_soul_slash"]
+[ext_resource type="AudioStream" path="res://assets/audio/spell_cast.mp3" id="30_spell_cast"]
+[ext_resource type="AudioStream" path="res://assets/audio/sword_hit.wav" id="31_sword_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sword_swing.mp3" id="32_sword_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/village_ambience.mp3" id="33_village_ambience"]
+[ext_resource type="AudioStream" path="res://assets/audio/wraith_whisper.mp3" id="34_wraith_whisper"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie_attack.wav" id="35_zombie_attack"]
+[ext_resource type="AudioStream" path="res://assets/audio/zombie_groan.wav" id="36_zombie_groan"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/abandoned_village.png" id="37_abandoned_village"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cursed_castle.png" id="38_cursed_castle"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dark_forest.png" id="39_dark_forest"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/ending_rest_in_peace.png" id="40_ending_rest_in_peace"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/final_arena.png" id="41_final_arena"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forgotten_graveyard.png" id="42_forgotten_graveyard"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/title_screen.png" id="43_title_screen"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/underground_cave.png" id="44_underground_cave"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_hover.png" id="45_btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_normal.png" id="46_btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pressed.png" id="47_btn_pressed"]
+[ext_resource type="Texture2D" path="res://assets/ui/controls_screen.png" id="48_controls_screen"]
+[ext_resource type="Texture2D" path="res://assets/ui/dialogue_frame.png" id="49_dialogue_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/ending_button.png" id="50_ending_button"]
+[ext_resource type="Texture2D" path="res://assets/ui/ending_frame.png" id="51_ending_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_hp.png" id="52_hud_hp"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_hp_fill.png" id="53_hud_hp_fill"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_coin.png" id="54_hud_icon_coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_potion.png" id="55_hud_icon_potion"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_soul.png" id="56_hud_icon_soul"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_icon_xp.png" id="57_hud_icon_xp"]
+[ext_resource type="Texture2D" path="res://assets/ui/hud_top.png" id="58_hud_top"]
+[ext_resource type="Texture2D" path="res://assets/ui/inventory_frame.png" id="59_inventory_frame"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_btn_hover.png" id="60_pause_btn_hover"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_btn_normal.png" id="61_pause_btn_normal"]
+[ext_resource type="Texture2D" path="res://assets/ui/pause_title.png" id="62_pause_title"]
+[ext_resource type="Texture2D" path="res://assets/ui/you_lose.png" id="63_you_lose"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bone_archer_sheet.png" id="64_bone_archer_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/elder_marlock_sheet.png" id="65_elder_marlock_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx_soul_slash.png" id="66_fx_soul_slash"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fx_wraith_vortex.png" id="67_fx_wraith_vortex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ghoul_sheet.png" id="68_ghoul_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/grave_king_sheet.png" id="69_grave_king_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/grave_slime_sheet.png" id="70_grave_slime_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lysa_sheet.png" id="71_lysa_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/miles_sheet.png" id="72_miles_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/necromancer_sheet.png" id="73_necromancer_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nino_sheet.png" id="74_nino_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_arrow.png" id="75_projectile_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_orb_blue.png" id="76_projectile_orb_blue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_orb_green.png" id="77_projectile_orb_green"]
+[ext_resource type="Texture2D" path="res://assets/sprites/projectile_orb_purple.png" id="78_projectile_orb_purple"]
+[ext_resource type="Texture2D" path="res://assets/sprites/skeleton_sheet.png" id="79_skeleton_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/slime_sheet.png" id="80_slime_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/undead_knight_sheet.png" id="81_undead_knight_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/undead_warrior_sheet.png" id="82_undead_warrior_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/village_guard_sheet.png" id="83_village_guard_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wraith_sheet.png" id="84_wraith_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/zombie_sheet.png" id="85_zombie_sheet"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSerifCondensed-Bold.ttf" id="86_hud_font"]
+
+[resource]
+script = ExtResource("1_script")
+arena_ambience = ExtResource("2_arena_ambience")
+arrow_shot = ExtResource("3_arrow_shot")
+castle_ambience = ExtResource("4_castle_ambience")
+cave_ambience = ExtResource("5_cave_ambience")
+checkpoint = ExtResource("6_checkpoint")
+coin_drop = ExtResource("7_coin_drop")
+dark_ambience = ExtResource("8_dark_ambience")
+ending_peaceful_ambience = ExtResource("9_ending_peaceful_ambience")
+enemy_defeat = ExtResource("10_enemy_defeat")
+enemy_sword_slash = ExtResource("11_enemy_sword_slash")
+forest_ambience = ExtResource("12_forest_ambience")
+ghoul_attack = ExtResource("13_ghoul_attack")
+ghoul_growl = ExtResource("14_ghoul_growl")
+grave_king_attack = ExtResource("15_grave_king_attack")
+graveyard_ambience = ExtResource("16_graveyard_ambience")
+heavy_attack = ExtResource("17_heavy_attack")
+item_pickup = ExtResource("18_item_pickup")
+loading_music = ExtResource("19_loading_music")
+magic_cast = ExtResource("20_magic_cast")
+necromancer_laugh = ExtResource("21_necromancer_laugh")
+necromancer_whisper = ExtResource("22_necromancer_whisper")
+pickup = ExtResource("23_pickup")
+player_death = ExtResource("24_player_death")
+player_death_voice = ExtResource("25_player_death_voice")
+player_heavy_attack = ExtResource("26_player_heavy_attack")
+skeleton_rattle = ExtResource("27_skeleton_rattle")
+slime_squelch = ExtResource("28_slime_squelch")
+soul_slash = ExtResource("29_soul_slash")
+spell_cast = ExtResource("30_spell_cast")
+sword_hit = ExtResource("31_sword_hit")
+sword_swing = ExtResource("32_sword_swing")
+village_ambience = ExtResource("33_village_ambience")
+wraith_whisper = ExtResource("34_wraith_whisper")
+zombie_attack = ExtResource("35_zombie_attack")
+zombie_groan = ExtResource("36_zombie_groan")
+abandoned_village = ExtResource("37_abandoned_village")
+cursed_castle = ExtResource("38_cursed_castle")
+dark_forest = ExtResource("39_dark_forest")
+ending_rest_in_peace = ExtResource("40_ending_rest_in_peace")
+final_arena = ExtResource("41_final_arena")
+forgotten_graveyard = ExtResource("42_forgotten_graveyard")
+title_screen = ExtResource("43_title_screen")
+underground_cave = ExtResource("44_underground_cave")
+btn_hover = ExtResource("45_btn_hover")
+btn_normal = ExtResource("46_btn_normal")
+btn_pressed = ExtResource("47_btn_pressed")
+controls_screen = ExtResource("48_controls_screen")
+dialogue_frame = ExtResource("49_dialogue_frame")
+ending_button = ExtResource("50_ending_button")
+ending_frame = ExtResource("51_ending_frame")
+hud_hp = ExtResource("52_hud_hp")
+hud_hp_fill = ExtResource("53_hud_hp_fill")
+hud_icon_coin = ExtResource("54_hud_icon_coin")
+hud_icon_potion = ExtResource("55_hud_icon_potion")
+hud_icon_soul = ExtResource("56_hud_icon_soul")
+hud_icon_xp = ExtResource("57_hud_icon_xp")
+hud_top = ExtResource("58_hud_top")
+inventory_frame = ExtResource("59_inventory_frame")
+pause_btn_hover = ExtResource("60_pause_btn_hover")
+pause_btn_normal = ExtResource("61_pause_btn_normal")
+pause_title = ExtResource("62_pause_title")
+you_lose = ExtResource("63_you_lose")
+bone_archer_sheet = ExtResource("64_bone_archer_sheet")
+elder_marlock_sheet = ExtResource("65_elder_marlock_sheet")
+fx_soul_slash = ExtResource("66_fx_soul_slash")
+fx_wraith_vortex = ExtResource("67_fx_wraith_vortex")
+ghoul_sheet = ExtResource("68_ghoul_sheet")
+grave_king_sheet = ExtResource("69_grave_king_sheet")
+grave_slime_sheet = ExtResource("70_grave_slime_sheet")
+lysa_sheet = ExtResource("71_lysa_sheet")
+miles_sheet = ExtResource("72_miles_sheet")
+necromancer_sheet = ExtResource("73_necromancer_sheet")
+nino_sheet = ExtResource("74_nino_sheet")
+projectile_arrow = ExtResource("75_projectile_arrow")
+projectile_orb_blue = ExtResource("76_projectile_orb_blue")
+projectile_orb_green = ExtResource("77_projectile_orb_green")
+projectile_orb_purple = ExtResource("78_projectile_orb_purple")
+skeleton_sheet = ExtResource("79_skeleton_sheet")
+slime_sheet = ExtResource("80_slime_sheet")
+undead_knight_sheet = ExtResource("81_undead_knight_sheet")
+undead_warrior_sheet = ExtResource("82_undead_warrior_sheet")
+village_guard_sheet = ExtResource("83_village_guard_sheet")
+wraith_sheet = ExtResource("84_wraith_sheet")
+zombie_sheet = ExtResource("85_zombie_sheet")
+hud_font = ExtResource("86_hud_font")

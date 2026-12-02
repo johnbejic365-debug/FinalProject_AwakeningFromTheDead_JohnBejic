@@ -1,0 +1,91 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/flame_blue_sheet.png" id="1"]
+[ext_resource type="FontFile" path="res://assets/fonts/DejaVuSerifCondensed-Bold.ttf" id="font"]
+
+[sub_resource type="AtlasTexture" id="mf_0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_1"]
+atlas = ExtResource("1")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_2"]
+atlas = ExtResource("1")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_3"]
+atlas = ExtResource("1")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_4"]
+atlas = ExtResource("1")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_5"]
+atlas = ExtResource("1")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_6"]
+atlas = ExtResource("1")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="mf_7"]
+atlas = ExtResource("1")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SF_mf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("mf_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("mf_7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="MemoryFlame" type="Node2D"]
+position = Vector2(0, 0)
+
+[node name="Flame" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -36)
+sprite_frames = SubResource("SF_mf")
+autoplay = "default"
+frame_progress = 0.0
+
+[node name="EPrompt" type="Label" parent="."]
+visible = false
+offset_left = -40.0
+offset_top = -84.0
+offset_right = 40.0
+offset_bottom = -64.0
+theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.01, 0.05, 0.95)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "[E]"
+horizontal_alignment = 1

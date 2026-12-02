@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/flyer.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/crow_sheet.png" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/crow_caw.mp3" id="3"]
+
+[node name="Crow" type="Sprite2D"]
+position = Vector2(480, 120)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2")
+hframes = 16
+script = ExtResource("1")
+size_range = Vector2(0.14, 0.22)
+shade_range = Vector2(0.7, 1)
+y_range = Vector2(40, 190)
+speed_range = Vector2(45, 105)
+speed_by_size = Vector2(0.75, 1)
+bob_amp_range = Vector2(8, 22)
+bob_freq_range = Vector2(0.8, 1.8)
+flap_fps_range = Vector2(9, 13)
+offscreen_margin = 120.0
+caw_gap = Vector2(10, 25)
+caw_max_voices = 2
+caw_pitch = Vector2(0.9, 1.15)
+
+[node name="Voice" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3")
+volume_db = -3.0
+max_distance = 700.0

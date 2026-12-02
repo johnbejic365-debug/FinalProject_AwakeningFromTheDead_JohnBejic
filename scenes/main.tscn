@@ -1,0 +1,2073 @@
+[gd_scene format=3 uid="uid://br2fpns08vadp"]
+
+[ext_resource type="Script" uid="uid://bneukcg40v48f" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://blkyj45u1saee" path="res://assets/backgrounds/title_screen.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bmdcv5id7yt7p" path="res://assets/backgrounds/forgotten_graveyard.png" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/characters/skeleton.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://dkbwqv5sy8de0" path="res://assets/backgrounds/abandoned_village.png" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ghoul.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/characters/village_guard.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/characters/lysa.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/characters/nino.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/characters/elder_marlock.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/characters/miles.tscn" id="12"]
+[ext_resource type="Texture2D" uid="uid://dr8ab8eb843eh" path="res://assets/backgrounds/dark_forest.png" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/characters/wraith.tscn" id="14"]
+[ext_resource type="Texture2D" uid="uid://diokk2ausegvj" path="res://assets/backgrounds/underground_cave.png" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/characters/slime.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/characters/bone_archer.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/characters/necromancer.tscn" id="18"]
+[ext_resource type="Texture2D" uid="uid://dhn3y4mddhvon" path="res://assets/backgrounds/cursed_castle.png" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/characters/undead_knight.tscn" id="20"]
+[ext_resource type="Texture2D" uid="uid://wguvgyvb3orb" path="res://assets/backgrounds/final_arena.png" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grave_king.tscn" id="22"]
+[ext_resource type="Texture2D" uid="uid://b3vwbg0hd2i6a" path="res://assets/ui/hud_top.png" id="23"]
+[ext_resource type="Texture2D" uid="uid://dxo4wysp2e6u3" path="res://assets/ui/hud_hp.png" id="24"]
+[ext_resource type="Texture2D" uid="uid://vq0io3ltnwep" path="res://assets/ui/hud_icon_xp.png" id="25"]
+[ext_resource type="Texture2D" uid="uid://cpdixo1jxawrq" path="res://assets/ui/hud_icon_coin.png" id="26"]
+[ext_resource type="Texture2D" uid="uid://bqqxchqybni2t" path="res://assets/ui/hud_icon_potion.png" id="27"]
+[ext_resource type="Texture2D" uid="uid://78o28xl05bkg" path="res://assets/ui/hud_icon_soul.png" id="28"]
+[ext_resource type="FontFile" uid="uid://bkd86fdlffns3" path="res://assets/fonts/DejaVuSerifCondensed-Bold.ttf" id="29"]
+[ext_resource type="Texture2D" uid="uid://djyd0180a7sm4" path="res://assets/ui/dialogue_frame.png" id="30"]
+[ext_resource type="PackedScene" path="res://scenes/characters/undead_warrior.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://scenes/props/memory_flame.tscn" id="33_flame"]
+[ext_resource type="PackedScene" path="res://scenes/props/echo_object.tscn" id="34_echo"]
+[ext_resource type="PackedScene" path="res://scenes/props/crow.tscn" id="35_crow"]
+[ext_resource type="PackedScene" path="res://scenes/props/bat.tscn" id="36_bat"]
+[ext_resource type="Texture2D" uid="uid://0nxkuh26ckwn" path="res://assets/backgrounds/ending_rest_in_peace.png" id="40_ending"]
+[ext_resource type="Texture2D" uid="uid://cio6pnna5nl0j" path="res://assets/ui/controls_screen.png" id="u_ctrl"]
+[ext_resource type="Texture2D" uid="uid://cv0y8o50b7r8j" path="res://assets/ui/inventory_frame.png" id="u_inv"]
+[ext_resource type="Texture2D" uid="uid://bfirw20ir7lbo" path="res://assets/ui/you_lose.png" id="u_lose"]
+[ext_resource type="Texture2D" uid="uid://6ls6f4bdwkgl" path="res://assets/ui/pause_menu.png" id="u_pmenu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1800, 60)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hp"]
+
+[sub_resource type="StyleBoxEmpty" id="sb_empty"]
+
+[sub_resource type="StyleBoxFlat" id="sb_title_pressed"]
+bg_color = Color(1, 0.2, 0.2, 0.3)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.5, 0.5, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="sb_title_hover"]
+bg_color = Color(1, 0.25, 0.25, 0.14)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.35, 0.35, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="sb_pause_press"]
+bg_color = Color(1, 0.3, 0.35, 0.32)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.75, 0.78, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="sb_pause_glow"]
+bg_color = Color(0.8, 0.1, 0.12, 0.18)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.3, 0.32, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_close_pressed"]
+bg_color = Color(1, 0.3, 0.3, 0.28)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="sb_close_hover"]
+bg_color = Color(1, 0.3, 0.3, 0.14)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="AwakeningFromTheDead" type="Node2D" unique_id=447616408]
+script = ExtResource("1")
+
+[node name="TitleBackground" type="Sprite2D" parent="." unique_id=854773596]
+z_index = -30
+position = Vector2(480, 270)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2")
+
+[node name="World" type="Node2D" parent="." unique_id=275791544]
+
+[node name="Background" type="Sprite2D" parent="World" unique_id=1371309666]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("3")
+
+[node name="Ground" type="StaticBody2D" parent="World" unique_id=309141664]
+position = Vector2(900, 514)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ground" unique_id=1002209482]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="PlayerStart" type="Marker2D" parent="World" unique_id=1043460630]
+position = Vector2(120, 430)
+gizmo_extents = 14.0
+
+[node name="Preview" parent="World/PlayerStart" unique_id=893202472 instance=ExtResource("31")]
+
+[node name="Tag" type="Label" parent="World/PlayerStart" unique_id=485039288]
+offset_left = -80.0
+offset_top = -190.0
+offset_right = 80.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Player start (Undead Warrior)"
+horizontal_alignment = 1
+
+[node name="Areas" type="Node2D" parent="World" unique_id=152703592]
+
+[node name="Area0" type="Node2D" parent="World/Areas" unique_id=179513397]
+metadata/area_index = 0
+metadata/area_name = "Forgotten Graveyard"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area0" unique_id=1140571658]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 0 - Forgotten Graveyard   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area0" unique_id=1333354158]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("3")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area0" unique_id=2096577074]
+z_index = -10
+offset_top = 484.0
+offset_right = 1800.0
+offset_bottom = 487.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Ambient" type="Node2D" parent="World/Areas/Area0" unique_id=147766143]
+z_index = 4
+
+[node name="Crow_preview1" parent="World/Areas/Area0/Ambient" unique_id=1366914565 instance=ExtResource("35_crow")]
+position = Vector2(300, 90)
+
+[node name="Crow_preview2" parent="World/Areas/Area0/Ambient" unique_id=1688366135 instance=ExtResource("35_crow")]
+position = Vector2(760, 140)
+
+[node name="Bat_preview1" parent="World/Areas/Area0/Ambient" unique_id=229943086 instance=ExtResource("36_bat")]
+position = Vector2(540, 180)
+
+[node name="Bat_preview2" parent="World/Areas/Area0/Ambient" unique_id=2125620409 instance=ExtResource("36_bat")]
+position = Vector2(1000, 110)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area0" unique_id=928629008]
+
+[node name="Enemy01_Skeleton" type="Marker2D" parent="World/Areas/Area0/Enemies" unique_id=1371206492]
+position = Vector2(380, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area0/Enemies/Enemy01_Skeleton" unique_id=1645768509 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Enemies/Enemy01_Skeleton" unique_id=662452398]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy03_Skeleton" type="Marker2D" parent="World/Areas/Area0/Enemies" unique_id=107955747]
+position = Vector2(876, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area0/Enemies/Enemy03_Skeleton" unique_id=1232568407 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Enemies/Enemy03_Skeleton" unique_id=1305185925]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy05_Skeleton" type="Marker2D" parent="World/Areas/Area0/Enemies" unique_id=464308772]
+position = Vector2(1372, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area0/Enemies/Enemy05_Skeleton" unique_id=88626080 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Enemies/Enemy05_Skeleton" unique_id=1675538901]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="World/Areas/Area0" unique_id=251516906]
+
+[node name="NPC_GraveEcho" type="Marker2D" parent="World/Areas/Area0/NPCs" unique_id=342433913]
+position = Vector2(680, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Grave Echo"
+metadata/text = "You awaken among the forgotten. Find the crypt key and follow the blue flame."
+
+[node name="Preview" parent="World/Areas/Area0/NPCs/NPC_GraveEcho" unique_id=450386560 instance=ExtResource("34_echo")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/NPCs/NPC_GraveEcho" unique_id=1983499838]
+offset_left = -60.0
+offset_top = -110.0
+offset_right = 60.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 11
+text = "Grave Echo"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="World/Areas/Area0" unique_id=836651183]
+
+[node name="Memory01" type="Marker2D" parent="World/Areas/Area0/Memories" unique_id=63702396]
+position = Vector2(550, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area0/Memories/Memory01" unique_id=261552357 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Memories/Memory01" unique_id=232623141]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Memory02" type="Marker2D" parent="World/Areas/Area0/Memories" unique_id=243611947]
+position = Vector2(1050, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area0/Memories/Memory02" unique_id=1950509099 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Memories/Memory02" unique_id=163162062]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area0" unique_id=584000422]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area0/Exit" unique_id=508759263]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area1" type="Node2D" parent="World/Areas" unique_id=597537412]
+position = Vector2(0, 640)
+metadata/area_index = 1
+metadata/area_name = "Abandoned Village"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area1" unique_id=232794581]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 1 - Abandoned Village   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area1" unique_id=21296575]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("6")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area1" unique_id=1868508508]
+z_index = -10
+offset_top = 486.0
+offset_right = 1800.0
+offset_bottom = 489.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area1" unique_id=1847071793]
+
+[node name="Enemy02_Skeleton" type="Marker2D" parent="World/Areas/Area1/Enemies" unique_id=1172760032]
+position = Vector2(586.667, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area1/Enemies/Enemy02_Skeleton" unique_id=1318854977 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Enemies/Enemy02_Skeleton" unique_id=1927627457]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy03_Ghoul" type="Marker2D" parent="World/Areas/Area1/Enemies" unique_id=224569471]
+position = Vector2(793.333, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area1/Enemies/Enemy03_Ghoul" unique_id=598567897 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Enemies/Enemy03_Ghoul" unique_id=1184480432]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy05_Skeleton" type="Marker2D" parent="World/Areas/Area1/Enemies" unique_id=342174300]
+position = Vector2(1206.667, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area1/Enemies/Enemy05_Skeleton" unique_id=1926962092 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Enemies/Enemy05_Skeleton" unique_id=723710741]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy06_Ghoul" type="Marker2D" parent="World/Areas/Area1/Enemies" unique_id=1590110645]
+position = Vector2(1413.333, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area1/Enemies/Enemy06_Ghoul" unique_id=1341175834 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Enemies/Enemy06_Ghoul" unique_id=450025887]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="World/Areas/Area1" unique_id=613569136]
+
+[node name="NPC_VillageGuard" type="Marker2D" parent="World/Areas/Area1/NPCs" unique_id=1911978130]
+position = Vector2(360, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Village Guard"
+metadata/text = "The road is unsafe. Clear the nearby path, then return to me."
+
+[node name="Preview" parent="World/Areas/Area1/NPCs/NPC_VillageGuard" unique_id=654043925 instance=ExtResource("8")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/NPCs/NPC_VillageGuard" unique_id=2053002543]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -180.0
+theme_override_font_sizes/font_size = 11
+text = "Village Guard"
+horizontal_alignment = 1
+
+[node name="NPC_Lysa" type="Marker2D" parent="World/Areas/Area1/NPCs" unique_id=443020692]
+position = Vector2(560, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Lysa"
+metadata/text = "I study the curse. Find the memory shrine in the forest; it may reveal who awakened you."
+
+[node name="Preview" parent="World/Areas/Area1/NPCs/NPC_Lysa" unique_id=1317278823 instance=ExtResource("9")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/NPCs/NPC_Lysa" unique_id=610615963]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -180.0
+theme_override_font_sizes/font_size = 11
+text = "Lysa"
+horizontal_alignment = 1
+
+[node name="NPC_NinotheMerchant" type="Marker2D" parent="World/Areas/Area1/NPCs" unique_id=1727588056]
+position = Vector2(790, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Niño the Merchant"
+metadata/text = "Coins for supplies! Press E near me to buy a potion for 15 coins."
+
+[node name="Preview" parent="World/Areas/Area1/NPCs/NPC_NinotheMerchant" unique_id=165156762 instance=ExtResource("10")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/NPCs/NPC_NinotheMerchant" unique_id=1668764539]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -180.0
+theme_override_font_sizes/font_size = 11
+text = "Niño the Merchant"
+horizontal_alignment = 1
+
+[node name="NPC_ElderMarlock" type="Marker2D" parent="World/Areas/Area1/NPCs" unique_id=2045359340]
+position = Vector2(1020, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Elder Marlock"
+metadata/text = "The old ritual tried to conquer death. Eight memories may reveal its cost."
+
+[node name="Preview" parent="World/Areas/Area1/NPCs/NPC_ElderMarlock" unique_id=1980011386 instance=ExtResource("11")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/NPCs/NPC_ElderMarlock" unique_id=308120489]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -180.0
+theme_override_font_sizes/font_size = 11
+text = "Elder Marlock"
+horizontal_alignment = 1
+
+[node name="NPC_MilestheGreat" type="Marker2D" parent="World/Areas/Area1/NPCs" unique_id=1059412674]
+position = Vector2(1300, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Miles the Great"
+metadata/text = "A warrior must learn when to strike and when to evade. The castle is full of elites."
+
+[node name="Preview" parent="World/Areas/Area1/NPCs/NPC_MilestheGreat" unique_id=1082601448 instance=ExtResource("12")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/NPCs/NPC_MilestheGreat" unique_id=1001977196]
+offset_left = -60.0
+offset_top = -200.0
+offset_right = 60.0
+offset_bottom = -180.0
+theme_override_font_sizes/font_size = 11
+text = "Miles the Great"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="World/Areas/Area1" unique_id=1335224569]
+
+[node name="Memory01" type="Marker2D" parent="World/Areas/Area1/Memories" unique_id=133890179]
+position = Vector2(1480, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area1/Memories/Memory01" unique_id=903298264 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Memories/Memory01" unique_id=52952003]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area1" unique_id=2117081468]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area1/Exit" unique_id=1825502847]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area2" type="Node2D" parent="World/Areas" unique_id=1319475740]
+position = Vector2(0, 1280)
+metadata/area_index = 2
+metadata/area_name = "Dark Forest"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area2" unique_id=2057628785]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 2 - Dark Forest   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area2" unique_id=1512296431]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("13")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area2" unique_id=82523033]
+z_index = -10
+offset_top = 488.0
+offset_right = 1800.0
+offset_bottom = 491.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area2" unique_id=1957819496]
+
+[node name="Enemy01_Skeleton" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=1242538410]
+position = Vector2(380, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy01_Skeleton" unique_id=683613294 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy01_Skeleton" unique_id=188362594]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy02_Ghoul" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=55723914]
+position = Vector2(557.143, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy02_Ghoul" unique_id=1882847675 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy02_Ghoul" unique_id=1803460702]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy03_Wraith" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=929942686]
+position = Vector2(734.286, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy03_Wraith" unique_id=1045632917 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy03_Wraith" unique_id=689289728]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Enemy05_Skeleton" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=1487659945]
+position = Vector2(1088.571, 475)
+gizmo_extents = 14.0
+metadata/kind = "Skeleton"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy05_Skeleton" unique_id=177908996 instance=ExtResource("4")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy05_Skeleton" unique_id=1224953428]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Skeleton"
+horizontal_alignment = 1
+
+[node name="Enemy06_Ghoul" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=205313414]
+position = Vector2(1265.714, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy06_Ghoul" unique_id=1262353146 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy06_Ghoul" unique_id=2055271381]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy07_Wraith" type="Marker2D" parent="World/Areas/Area2/Enemies" unique_id=2104318549]
+position = Vector2(1442.857, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area2/Enemies/Enemy07_Wraith" unique_id=52621790 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Enemies/Enemy07_Wraith" unique_id=2112317616]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="World/Areas/Area2" unique_id=1268878095]
+
+[node name="NPC_MemoryShrine" type="Marker2D" parent="World/Areas/Area2/NPCs" unique_id=574067944]
+position = Vector2(1250, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Memory Shrine"
+metadata/text = "The first memory stirs. Press E to claim the fragment."
+
+[node name="Preview" parent="World/Areas/Area2/NPCs/NPC_MemoryShrine" unique_id=1507019240 instance=ExtResource("34_echo")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/NPCs/NPC_MemoryShrine" unique_id=1340643188]
+offset_left = -60.0
+offset_top = -110.0
+offset_right = 60.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 11
+text = "Memory Shrine"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="World/Areas/Area2" unique_id=1872455438]
+
+[node name="Memory01" type="Marker2D" parent="World/Areas/Area2/Memories" unique_id=1554798344]
+position = Vector2(820, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area2/Memories/Memory01" unique_id=1433676535 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Memories/Memory01" unique_id=179124330]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Memory02" type="Marker2D" parent="World/Areas/Area2/Memories" unique_id=2010347158]
+position = Vector2(1250, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area2/Memories/Memory02" unique_id=1215473067 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Memories/Memory02" unique_id=535475863]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area2" unique_id=762602555]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area2/Exit" unique_id=451153007]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area3" type="Node2D" parent="World/Areas" unique_id=1310079666]
+position = Vector2(0, 1920)
+metadata/area_index = 3
+metadata/area_name = "Underground Cave"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area3" unique_id=135473877]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 3 - Underground Cave   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area3" unique_id=16419980]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("15")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area3" unique_id=1205161392]
+z_index = -10
+offset_top = 487.0
+offset_right = 1800.0
+offset_bottom = 490.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area3" unique_id=1334332409]
+
+[node name="Enemy01_Slime" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=767897166]
+position = Vector2(380, 475)
+gizmo_extents = 14.0
+metadata/kind = "Slime"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy01_Slime" unique_id=1802692531 instance=ExtResource("16")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy01_Slime" unique_id=405636865]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Slime"
+horizontal_alignment = 1
+
+[node name="Enemy02_BoneArcher" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=611379922]
+position = Vector2(535, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy02_BoneArcher" unique_id=1244781650 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy02_BoneArcher" unique_id=548411359]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Enemy03_Ghoul" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=1510481793]
+position = Vector2(690, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy03_Ghoul" unique_id=1089816480 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy03_Ghoul" unique_id=936813262]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy04_Necromancer" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=1073099380]
+position = Vector2(845, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy04_Necromancer" unique_id=1230901335 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy04_Necromancer" unique_id=2117415744]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy05_Slime" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=1535124229]
+position = Vector2(1000, 475)
+gizmo_extents = 14.0
+metadata/kind = "Slime"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy05_Slime" unique_id=778960382 instance=ExtResource("16")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy05_Slime" unique_id=170224172]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Slime"
+horizontal_alignment = 1
+
+[node name="Enemy06_BoneArcher" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=533502802]
+position = Vector2(1155, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy06_BoneArcher" unique_id=894120739 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy06_BoneArcher" unique_id=1833316817]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Enemy07_Ghoul" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=1040972659]
+position = Vector2(1310, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy07_Ghoul" unique_id=1292369927 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy07_Ghoul" unique_id=1745810090]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy08_Necromancer" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=1904170901]
+position = Vector2(1465, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy08_Necromancer" unique_id=177548897 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy08_Necromancer" unique_id=1935284818]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy09_Slime" type="Marker2D" parent="World/Areas/Area3/Enemies" unique_id=556039602]
+position = Vector2(1620, 475)
+gizmo_extents = 14.0
+metadata/kind = "Slime"
+
+[node name="Preview" parent="World/Areas/Area3/Enemies/Enemy09_Slime" unique_id=15739945 instance=ExtResource("16")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Enemies/Enemy09_Slime" unique_id=26456354]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Slime"
+horizontal_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="World/Areas/Area3" unique_id=935685407]
+
+[node name="NPC_RitualRecord" type="Marker2D" parent="World/Areas/Area3/NPCs" unique_id=260471939]
+position = Vector2(1350, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Ritual Record"
+metadata/text = "A record of forbidden soul magic. Press E to recover it."
+
+[node name="Preview" parent="World/Areas/Area3/NPCs/NPC_RitualRecord" unique_id=593573382 instance=ExtResource("34_echo")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/NPCs/NPC_RitualRecord" unique_id=1513669776]
+offset_left = -60.0
+offset_top = -110.0
+offset_right = 60.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 11
+text = "Ritual Record"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="World/Areas/Area3" unique_id=1709028990]
+
+[node name="Memory01" type="Marker2D" parent="World/Areas/Area3/Memories" unique_id=20452371]
+position = Vector2(600, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area3/Memories/Memory01" unique_id=916928432 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Memories/Memory01" unique_id=2079926540]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Memory02" type="Marker2D" parent="World/Areas/Area3/Memories" unique_id=1577239143]
+position = Vector2(1100, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area3/Memories/Memory02" unique_id=553645816 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Memories/Memory02" unique_id=522730581]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area3" unique_id=872727586]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area3/Exit" unique_id=1229197174]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area4" type="Node2D" parent="World/Areas" unique_id=1619965929]
+position = Vector2(0, 2560)
+metadata/area_index = 4
+metadata/area_name = "Cursed Castle"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area4" unique_id=1942642917]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 4 - Cursed Castle   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area4" unique_id=1496412821]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("19")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area4" unique_id=1724529842]
+z_index = -10
+offset_top = 487.0
+offset_right = 1800.0
+offset_bottom = 490.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area4" unique_id=1004900051]
+
+[node name="Enemy02_Wraith" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=1918425494]
+position = Vector2(517.778, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy02_Wraith" unique_id=728384592 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy02_Wraith" unique_id=200739733]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Enemy03_Necromancer" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=135893846]
+position = Vector2(655.556, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy03_Necromancer" unique_id=1565035757 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy03_Necromancer" unique_id=2129278873]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy04_BoneArcher" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=552764670]
+position = Vector2(793.333, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy04_BoneArcher" unique_id=1835678444 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy04_BoneArcher" unique_id=1088018104]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Enemy06_Wraith" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=1376577414]
+position = Vector2(1068.889, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy06_Wraith" unique_id=1978591106 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy06_Wraith" unique_id=1002351922]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Enemy07_Necromancer" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=38963551]
+position = Vector2(1206.667, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy07_Necromancer" unique_id=268751256 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy07_Necromancer" unique_id=415590874]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy08_BoneArcher" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=234168111]
+position = Vector2(1344.444, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy08_BoneArcher" unique_id=1951718359 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy08_BoneArcher" unique_id=882928990]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Enemy10_Wraith" type="Marker2D" parent="World/Areas/Area4/Enemies" unique_id=1409917880]
+position = Vector2(1620, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area4/Enemies/Enemy10_Wraith" unique_id=1546551513 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Enemies/Enemy10_Wraith" unique_id=1887682589]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Boss" type="Marker2D" parent="World/Areas/Area4" unique_id=880602091]
+position = Vector2(1250, 465)
+gizmo_extents = 20.0
+metadata/kind = "Undead Knight"
+
+[node name="Preview" parent="World/Areas/Area4/Boss" unique_id=1140948884 instance=ExtResource("20")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Boss" unique_id=469658998]
+offset_left = -60.0
+offset_top = -250.0
+offset_right = 60.0
+offset_bottom = -230.0
+theme_override_font_sizes/font_size = 11
+text = "Undead Knight (boss)"
+horizontal_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="World/Areas/Area4" unique_id=2050181396]
+
+[node name="NPC_ThroneKey" type="Marker2D" parent="World/Areas/Area4/NPCs" unique_id=1669820702]
+position = Vector2(1480, 475)
+gizmo_extents = 14.0
+metadata/display_name = "Throne Key"
+metadata/text = "The key to the Final Arena. Press E to take it."
+
+[node name="Preview" parent="World/Areas/Area4/NPCs/NPC_ThroneKey" unique_id=518670253 instance=ExtResource("34_echo")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/NPCs/NPC_ThroneKey" unique_id=1100411844]
+offset_left = -60.0
+offset_top = -110.0
+offset_right = 60.0
+offset_bottom = -90.0
+theme_override_font_sizes/font_size = 11
+text = "Throne Key"
+horizontal_alignment = 1
+
+[node name="Memories" type="Node2D" parent="World/Areas/Area4" unique_id=299767427]
+
+[node name="Memory01" type="Marker2D" parent="World/Areas/Area4/Memories" unique_id=494356394]
+position = Vector2(750, 475)
+gizmo_extents = 12.0
+
+[node name="Preview" parent="World/Areas/Area4/Memories/Memory01" unique_id=467622939 instance=ExtResource("33_flame")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Memories/Memory01" unique_id=188975360]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "memory fragment"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area4" unique_id=968760814]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area4/Exit" unique_id=2062453162]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area5" type="Node2D" parent="World/Areas" unique_id=843447012]
+position = Vector2(0, 3200)
+metadata/area_index = 5
+metadata/area_name = "Final Arena"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area5" unique_id=496486406]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "AREA 5 - Final Arena   (1800 x 540)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area5" unique_id=1233807135]
+z_index = -20
+position = Vector2(900, 270)
+texture = ExtResource("21")
+
+[node name="GroundLine" type="ColorRect" parent="World/Areas/Area5" unique_id=213454206]
+z_index = -10
+offset_top = 486.0
+offset_right = 1800.0
+offset_bottom = 489.0
+mouse_filter = 2
+color = Color(1, 0.2, 0.2, 0.7)
+
+[node name="Enemies" type="Node2D" parent="World/Areas/Area5" unique_id=1128921435]
+
+[node name="Enemy02_Ghoul" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=1993246480]
+position = Vector2(504, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy02_Ghoul" unique_id=544503324 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy02_Ghoul" unique_id=2087174974]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy03_Wraith" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=1585275322]
+position = Vector2(628, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy03_Wraith" unique_id=1812206210 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy03_Wraith" unique_id=381758349]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Enemy04_Necromancer" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=976947448]
+position = Vector2(752, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy04_Necromancer" unique_id=764536269 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy04_Necromancer" unique_id=433488023]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy05_BoneArcher" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=962443461]
+position = Vector2(876, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy05_BoneArcher" unique_id=324047422 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy05_BoneArcher" unique_id=27814085]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Enemy07_Ghoul" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=2086950947]
+position = Vector2(1124, 475)
+gizmo_extents = 14.0
+metadata/kind = "Ghoul"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy07_Ghoul" unique_id=1502556879 instance=ExtResource("7")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy07_Ghoul" unique_id=1336009464]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Ghoul"
+horizontal_alignment = 1
+
+[node name="Enemy08_Wraith" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=1478702424]
+position = Vector2(1248, 475)
+gizmo_extents = 14.0
+metadata/kind = "Wraith"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy08_Wraith" unique_id=755974299 instance=ExtResource("14")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy08_Wraith" unique_id=1933354625]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Wraith"
+horizontal_alignment = 1
+
+[node name="Enemy09_Necromancer" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=719228508]
+position = Vector2(1372, 475)
+gizmo_extents = 14.0
+metadata/kind = "Necromancer"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy09_Necromancer" unique_id=1164696287 instance=ExtResource("18")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy09_Necromancer" unique_id=1576748955]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Necromancer"
+horizontal_alignment = 1
+
+[node name="Enemy10_BoneArcher" type="Marker2D" parent="World/Areas/Area5/Enemies" unique_id=1629353951]
+position = Vector2(1496, 475)
+gizmo_extents = 14.0
+metadata/kind = "Bone Archer"
+
+[node name="Preview" parent="World/Areas/Area5/Enemies/Enemy10_BoneArcher" unique_id=1206587931 instance=ExtResource("17")]
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Enemies/Enemy10_BoneArcher" unique_id=414696070]
+offset_left = -60.0
+offset_top = -190.0
+offset_right = 60.0
+offset_bottom = -170.0
+theme_override_font_sizes/font_size = 11
+text = "Bone Archer"
+horizontal_alignment = 1
+
+[node name="Boss" type="Marker2D" parent="World/Areas/Area5" unique_id=1843326830]
+position = Vector2(1250, 465)
+gizmo_extents = 20.0
+metadata/kind = "Grave King"
+
+[node name="Preview" parent="World/Areas/Area5/Boss" unique_id=1665786884 instance=ExtResource("22")]
+position = Vector2(0, 10)
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Boss" unique_id=464835193]
+offset_left = -60.0
+offset_top = -290.0
+offset_right = 60.0
+offset_bottom = -270.0
+theme_override_font_sizes/font_size = 11
+text = "Grave King (boss)"
+horizontal_alignment = 1
+
+[node name="Exit" type="Marker2D" parent="World/Areas/Area5" unique_id=1325259962]
+position = Vector2(1725, 475)
+gizmo_extents = 30.0
+
+[node name="Tag" type="Label" parent="World/Areas/Area5/Exit" unique_id=496957124]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = -40.0
+theme_override_font_sizes/font_size = 11
+text = "exit -> next area"
+horizontal_alignment = 1
+
+[node name="Area6" type="Node2D" parent="World/Areas" unique_id=1124312988]
+position = Vector2(0, 3840)
+metadata/area_index = 6
+metadata/area_name = "Ending - Rest In Peace"
+
+[node name="AreaTitle" type="Label" parent="World/Areas/Area6" unique_id=1122382644]
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 900.0
+offset_bottom = -4.0
+theme_override_font_sizes/font_size = 22
+text = "ENDING - Rest In Peace   (960 x 540 screen, plays after the Grave King)"
+
+[node name="Background" type="Sprite2D" parent="World/Areas/Area6" unique_id=1070065921]
+z_index = -20
+position = Vector2(480, 270)
+scale = Vector2(0.746, 0.746)
+texture = ExtResource("40_ending")
+region_enabled = true
+region_rect = Rect2(442, 0, 1287, 724)
+
+[node name="ScreenFrame" type="ReferenceRect" parent="World/Areas/Area6" unique_id=1493364403]
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+border_color = Color(1, 1, 1, 0.6)
+
+[node name="FloorLine" type="ColorRect" parent="World/Areas/Area6" unique_id=993795442]
+z_index = -10
+offset_top = 482.0
+offset_right = 960.0
+offset_bottom = 485.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.5)
+
+[node name="Hero" type="Marker2D" parent="World/Areas/Area6" unique_id=878955636]
+position = Vector2(360, 482)
+gizmo_extents = 14.0
+metadata/kind = "Undead Warrior (ending spot)"
+
+[node name="Preview" parent="World/Areas/Area6/Hero" unique_id=1682530524 instance=ExtResource("31")]
+scale = Vector2(1.7, 1.7)
+
+[node name="Tag" type="Label" parent="World/Areas/Area6/Hero" unique_id=1705057161]
+offset_left = -80.0
+offset_top = -300.0
+offset_right = 80.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 11
+text = "Warrior (ending spot)"
+horizontal_alignment = 1
+
+[node name="Marlock" type="Marker2D" parent="World/Areas/Area6" unique_id=148626455]
+position = Vector2(600, 482)
+gizmo_extents = 14.0
+metadata/kind = "Elder Marlock (ending spot)"
+
+[node name="Preview" parent="World/Areas/Area6/Marlock" unique_id=328579314 instance=ExtResource("11")]
+scale = Vector2(-1.7, 1.7)
+
+[node name="Tag" type="Label" parent="World/Areas/Area6/Marlock" unique_id=986620131]
+offset_left = -80.0
+offset_top = -300.0
+offset_right = 80.0
+offset_bottom = -280.0
+theme_override_font_sizes/font_size = 11
+text = "Elder Marlock (ending spot)"
+horizontal_alignment = 1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1440013755]
+
+[node name="Root" type="Control" parent="UI" unique_id=962084558]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="Control" parent="UI/Root" unique_id=1852544005]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 20.0
+offset_bottom = 10.0
+mouse_filter = 2
+
+[node name="TopBar" type="TextureRect" parent="UI/Root/HUD" unique_id=1083470541]
+layout_mode = 0
+offset_right = 554.119
+offset_bottom = 59.5
+mouse_filter = 2
+texture = ExtResource("23")
+expand_mode = 1
+
+[node name="HPFrame" type="TextureRect" parent="UI/Root/HUD" unique_id=1359719864]
+layout_mode = 0
+offset_left = 3.4
+offset_top = 52.7
+offset_right = 417.876
+offset_bottom = 106.938
+mouse_filter = 2
+texture = ExtResource("24")
+expand_mode = 1
+
+[node name="IconXP" type="TextureRect" parent="UI/Root/HUD" unique_id=873837440]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 20.4
+offset_right = 147.738
+offset_bottom = 44.686
+mouse_filter = 2
+texture = ExtResource("25")
+expand_mode = 1
+
+[node name="IconCoin" type="TextureRect" parent="UI/Root/HUD" unique_id=1523576911]
+layout_mode = 0
+offset_left = 235.28
+offset_top = 20.4
+offset_right = 259.97
+offset_bottom = 44.686
+mouse_filter = 2
+texture = ExtResource("26")
+expand_mode = 1
+
+[node name="IconPotion" type="TextureRect" parent="UI/Root/HUD" unique_id=1622223468]
+layout_mode = 0
+offset_left = 333.2
+offset_top = 18.7
+offset_right = 355.462
+offset_bottom = 44.605
+mouse_filter = 2
+texture = ExtResource("27")
+expand_mode = 1
+
+[node name="IconSoul" type="TextureRect" parent="UI/Root/HUD" unique_id=1040396307]
+layout_mode = 0
+offset_left = 444.72
+offset_top = 18.7
+offset_right = 467.387
+offset_bottom = 44.605
+mouse_filter = 2
+texture = ExtResource("28")
+expand_mode = 1
+
+[node name="HealthBar" type="ProgressBar" parent="UI/Root/HUD" unique_id=754668804]
+layout_mode = 0
+offset_left = 60.067
+offset_top = 64.033
+offset_right = 292.4
+offset_bottom = 85.081
+theme_override_styles/background = SubResource("StyleBoxEmpty_hp")
+theme_override_styles/fill = SubResource("StyleBoxEmpty_hp")
+value = 100.0
+show_percentage = false
+
+[node name="HPFill" type="Control" parent="UI/Root/HUD/HealthBar" unique_id=1545978508]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label_lv" type="Label" parent="UI/Root/HUD" unique_id=737686571]
+layout_mode = 0
+offset_left = 62.9
+offset_top = 20.64
+offset_right = 143.852
+offset_bottom = 44.64
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "LV  1"
+vertical_alignment = 1
+
+[node name="Label_xp" type="Label" parent="UI/Root/HUD" unique_id=1494300691]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 20.64
+offset_right = 250.143
+offset_bottom = 44.64
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "XP  0/100"
+vertical_alignment = 1
+
+[node name="Label_coins" type="Label" parent="UI/Root/HUD" unique_id=1066875113]
+layout_mode = 0
+offset_left = 263.5
+offset_top = 20.64
+offset_right = 352.548
+offset_bottom = 44.64
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "COINS  0"
+vertical_alignment = 1
+
+[node name="Label_potions" type="Label" parent="UI/Root/HUD" unique_id=1149157961]
+layout_mode = 0
+offset_left = 358.7
+offset_top = 20.64
+offset_right = 463.938
+offset_bottom = 44.64
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "POTIONS  3"
+vertical_alignment = 1
+
+[node name="Label_soul" type="Label" parent="UI/Root/HUD" unique_id=1348150845]
+layout_mode = 0
+offset_left = 470.9
+offset_top = 20.64
+offset_right = 559.948
+offset_bottom = 44.64
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "SOUL  100"
+vertical_alignment = 1
+
+[node name="Label_hp" type="Label" parent="UI/Root/HUD" unique_id=1729490209]
+layout_mode = 0
+offset_left = 314.5
+offset_top = 63.48
+offset_right = 393.024
+offset_bottom = 87.48
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 11
+text = "HP  100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialoguePanel" type="ColorRect" parent="UI/Root" unique_id=1349475148]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 128.0
+offset_right = 754.0
+offset_bottom = 310.864
+color = Color(0, 0, 0, 0)
+
+[node name="Frame" type="TextureRect" parent="UI/Root/DialoguePanel" unique_id=1373362326]
+texture_filter = 2
+layout_mode = 0
+offset_right = 548.0
+offset_bottom = 182.864
+mouse_filter = 2
+texture = ExtResource("30")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="UI/Root/DialoguePanel" unique_id=570570795]
+layout_mode = 0
+offset_left = 89.667
+offset_top = 57.853
+offset_right = 470.168
+offset_bottom = 146.907
+theme_override_colors/font_color = Color(0.86, 0.87, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0, 0.06, 0.95)
+theme_override_constants/line_spacing = 3
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 13
+text = "You awaken among the forgotten. Find the crypt key and follow the blue flame.
+
+[ E / click ] Continue"
+autowrap_mode = 3
+clip_text = true
+
+[node name="InfoBar" type="Control" parent="UI/Root" unique_id=1115748029]
+anchors_preset = 0
+offset_left = 22.0
+offset_top = 124.0
+offset_right = 452.0
+offset_bottom = 152.0
+scale = Vector2(0.82, 0.82)
+mouse_filter = 2
+
+[node name="Frame" type="Control" parent="UI/Root/InfoBar" unique_id=1214919197]
+anchors_preset = 0
+offset_right = 430.0
+offset_bottom = 28.0
+mouse_filter = 2
+
+[node name="Seg1" type="Label" parent="UI/Root/InfoBar" unique_id=1131853316]
+layout_mode = 0
+offset_left = 18.0
+offset_right = 164.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.82, 0.85, 0.96, 1)
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+text = "ENEMIES LEFT: 6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seg2" type="Label" parent="UI/Root/InfoBar" unique_id=932484356]
+layout_mode = 0
+offset_left = 170.0
+offset_right = 296.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.82, 0.85, 0.96, 1)
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+text = "MEMORIES: 0/8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Seg3" type="Label" parent="UI/Root/InfoBar" unique_id=1721186164]
+layout_mode = 0
+offset_left = 302.0
+offset_right = 410.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.82, 0.85, 0.96, 1)
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+text = "[E] interact"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AreaLabel" type="Label" parent="UI/Root/InfoBar" unique_id=1718899493]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 32.0
+offset_right = 424.0
+offset_bottom = 52.0
+theme_override_colors/font_color = Color(1, 0.82, 0.56, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.95)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+text = "FORGOTTEN GRAVEYARD"
+
+[node name="Message" type="Label" parent="UI/Root" unique_id=1532359283]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 242.0
+offset_right = 800.0
+offset_bottom = 264.0
+theme_override_colors/font_color = Color(0.84, 0.86, 0.97, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="Frame" type="Control" parent="UI/Root/Message" unique_id=2113439461]
+visible = false
+show_behind_parent = true
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="Label2" type="Label" parent="UI/Root/Message" unique_id=878419030]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(1, 0.78, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="MenuPanel" type="ColorRect" parent="UI/Root" unique_id=57437928]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="BtnNewGame" type="Button" parent="UI/Root/MenuPanel" unique_id=1921957291]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 266.0
+offset_right = 583.0
+offset_bottom = 309.0
+tooltip_text = "NEW GAME"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_title_pressed")
+theme_override_styles/hover = SubResource("sb_title_hover")
+theme_override_styles/focus = SubResource("sb_empty")
+metadata/action = "start_new_game"
+
+[node name="BtnContinue" type="Button" parent="UI/Root/MenuPanel" unique_id=49168305]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 320.0
+offset_right = 583.0
+offset_bottom = 363.0
+tooltip_text = "CONTINUE"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_title_pressed")
+theme_override_styles/hover = SubResource("sb_title_hover")
+theme_override_styles/focus = SubResource("sb_empty")
+metadata/action = "continue_game"
+
+[node name="BtnControls" type="Button" parent="UI/Root/MenuPanel" unique_id=94914167]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 374.0
+offset_right = 583.0
+offset_bottom = 417.0
+tooltip_text = "CONTROLS"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_title_pressed")
+theme_override_styles/hover = SubResource("sb_title_hover")
+theme_override_styles/focus = SubResource("sb_empty")
+metadata/action = "show_controls"
+
+[node name="BtnQuit" type="Button" parent="UI/Root/MenuPanel" unique_id=1519954234]
+layout_mode = 0
+offset_left = 377.0
+offset_top = 429.0
+offset_right = 583.0
+offset_bottom = 472.0
+tooltip_text = "QUIT"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_title_pressed")
+theme_override_styles/hover = SubResource("sb_title_hover")
+theme_override_styles/focus = SubResource("sb_empty")
+metadata/action = "quit_game"
+
+[node name="PausePanel" type="ColorRect" parent="UI/Root" unique_id=1019663169]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0, 0.04, 0.45)
+
+[node name="Menu" type="TextureRect" parent="UI/Root/PausePanel" unique_id=127568477]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 35.0
+offset_right = 775.0
+offset_bottom = 505.0
+mouse_filter = 2
+texture = ExtResource("u_pmenu")
+
+[node name="BtnResume" type="Button" parent="UI/Root/PausePanel" unique_id=1255170997]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 261.0
+offset_right = 591.0
+offset_bottom = 301.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_pause_press")
+theme_override_styles/hover = SubResource("sb_pause_glow")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "RESUME"
+metadata/action = "toggle_pause"
+
+[node name="BtnSave" type="Button" parent="UI/Root/PausePanel" unique_id=881491139]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 317.0
+offset_right = 591.0
+offset_bottom = 357.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_pause_press")
+theme_override_styles/hover = SubResource("sb_pause_glow")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "SAVE GAME"
+metadata/action = "save_game"
+
+[node name="BtnControls" type="Button" parent="UI/Root/PausePanel" unique_id=919819013]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 370.0
+offset_right = 591.0
+offset_bottom = 410.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_pause_press")
+theme_override_styles/hover = SubResource("sb_pause_glow")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "CONTROLS"
+metadata/action = "show_controls"
+
+[node name="BtnMainMenu" type="Button" parent="UI/Root/PausePanel" unique_id=1426151296]
+layout_mode = 0
+offset_left = 369.0
+offset_top = 423.0
+offset_right = 591.0
+offset_bottom = 463.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.92, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.8, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_pause_press")
+theme_override_styles/hover = SubResource("sb_pause_glow")
+theme_override_styles/focus = SubResource("sb_empty")
+text = "MAIN MENU"
+metadata/action = "show_title"
+
+[node name="InventoryPanel" type="ColorRect" parent="UI/Root" unique_id=510656395]
+visible = false
+layout_mode = 0
+offset_left = 187.0
+offset_top = 110.0
+offset_right = 772.216
+offset_bottom = 510.896
+color = Color(0, 0, 0, 0)
+
+[node name="Frame" type="TextureRect" parent="UI/Root/InventoryPanel" unique_id=1238232397]
+texture_filter = 2
+layout_mode = 0
+offset_right = 585.216
+offset_bottom = 400.896
+mouse_filter = 2
+texture = ExtResource("u_inv")
+expand_mode = 1
+
+[node name="Heading" type="Label" parent="UI/Root/InventoryPanel" unique_id=2058636632]
+layout_mode = 0
+offset_left = 141.12
+offset_top = 56.448
+offset_right = 446.4
+offset_bottom = 79.488
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 22
+text = "INVENTORY / CHARACTER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ItemName" type="Label" parent="UI/Root/InventoryPanel" unique_id=1139948983]
+layout_mode = 0
+offset_left = 221.76
+offset_top = 109.44
+offset_right = 463.68
+offset_bottom = 141.696
+theme_override_colors/font_color = Color(0.92, 0.08, 0.12, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 25
+text = "Rusted Sword"
+vertical_alignment = 1
+
+[node name="ItemText" type="Label" parent="UI/Root/InventoryPanel" unique_id=432139921]
+layout_mode = 0
+offset_left = 221.76
+offset_top = 160.128
+offset_right = 521.28
+offset_bottom = 183.168
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 14
+text = "Worn down by time, but still reliable."
+vertical_alignment = 1
+
+[node name="PotionText" type="Label" parent="UI/Root/InventoryPanel" unique_id=647779199]
+layout_mode = 0
+offset_left = 256.32
+offset_top = 189.504
+offset_right = 532.8
+offset_bottom = 212.544
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 14
+text = "Health potions heal 35 HP"
+vertical_alignment = 1
+
+[node name="CoinText" type="Label" parent="UI/Root/InventoryPanel" unique_id=1392013629]
+layout_mode = 0
+offset_left = 256.32
+offset_top = 212.544
+offset_right = 532.8
+offset_bottom = 235.584
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 14
+text = "Coins buy supplies from Niño"
+vertical_alignment = 1
+
+[node name="SoulText" type="Label" parent="UI/Root/InventoryPanel" unique_id=1684825186]
+layout_mode = 0
+offset_left = 256.32
+offset_top = 249.984
+offset_right = 538.56
+offset_bottom = 296.064
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/line_spacing = 4
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 14
+text = "Soul skills: Soul Slash (F), Spectral Guard (G), Soul Dash (Shift)"
+autowrap_mode = 3
+
+[node name="BtnClose" type="Button" parent="UI/Root/InventoryPanel" unique_id=1207127005]
+layout_mode = 0
+offset_left = 172.8
+offset_top = 311.04
+offset_right = 414.72
+offset_bottom = 352.512
+focus_mode = 0
+theme_override_colors/font_color = Color(0.86, 0.88, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.7, 0.7, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("sb_empty")
+theme_override_styles/pressed = SubResource("sb_close_pressed")
+theme_override_styles/hover = SubResource("sb_close_hover")
+text = "CLOSE [I]"
+metadata/action = "toggle_inventory"
+
+[node name="EndPanel" type="ColorRect" parent="UI/Root" unique_id=816186758]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.015, 0.03, 0.97)
+
+[node name="LosePanel" type="ColorRect" parent="UI/Root" unique_id=1974391343]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0, 0.02, 0)
+
+[node name="Logo" type="TextureRect" parent="UI/Root/LosePanel" unique_id=2087370925]
+texture_filter = 2
+layout_mode = 0
+offset_left = 130.0
+offset_top = 150.0
+offset_right = 830.0
+offset_bottom = 383.333
+mouse_filter = 2
+texture = ExtResource("u_lose")
+expand_mode = 1
+
+[node name="Hint" type="Label" parent="UI/Root/LosePanel" unique_id=1182396359]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 405.333
+offset_right = 960.0
+offset_bottom = 433.333
+theme_override_colors/font_color = Color(0.86, 0.87, 0.98, 1)
+theme_override_colors/font_outline_color = Color(0.35, 0, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("29")
+theme_override_font_sizes/font_size = 16
+text = "Press  E  to respawn at the checkpoint"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsPanel" type="ColorRect" parent="UI/Root" unique_id=1959977022]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Art" type="TextureRect" parent="UI/Root/ControlsPanel" unique_id=1499904323]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 585.0
+mouse_filter = 2
+texture = ExtResource("u_ctrl")
+expand_mode = 1

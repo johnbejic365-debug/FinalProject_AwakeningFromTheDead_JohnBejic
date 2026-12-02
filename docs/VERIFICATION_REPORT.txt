@@ -1,0 +1,127 @@
+PASS  no duplicate functions: scripts/anim_sprite.gd
+PASS  consistent indentation (tabs OR spaces): scripts/anim_sprite.gd
+PASS  no duplicate functions: scripts/enemy.gd
+PASS  consistent indentation (tabs OR spaces): scripts/enemy.gd
+PASS  no duplicate functions: scripts/fx_slash.gd
+PASS  consistent indentation (tabs OR spaces): scripts/fx_slash.gd
+PASS  no duplicate functions: scripts/loading_screen.gd
+PASS  consistent indentation (tabs OR spaces): scripts/loading_screen.gd
+PASS  no duplicate functions: scripts/main.gd
+PASS  consistent indentation (tabs OR spaces): scripts/main.gd
+PASS  no duplicate functions: scripts/player.gd
+PASS  consistent indentation (tabs OR spaces): scripts/player.gd
+PASS  no duplicate functions: scripts/projectile.gd
+PASS  consistent indentation (tabs OR spaces): scripts/projectile.gd
+PASS  no duplicate functions: scripts/sprite_defs.gd
+PASS  consistent indentation (tabs OR spaces): scripts/sprite_defs.gd
+PASS  all res:// files referenced exist  -> []
+PASS  main.tscn has node TitleBackground
+PASS  main.tscn has node World/Background
+PASS  main.tscn has node World/Ground
+PASS  main.tscn has node World/Ground/CollisionShape2D
+PASS  main.tscn has node World/PlayerStart
+PASS  main.tscn has node UI/Root
+PASS  main.tscn has node UI/Root/HUD
+PASS  main.tscn has node UI/Root/HUD/HealthBar
+PASS  main.tscn has node UI/Root/HUD/HealthBar/HPFill
+PASS  main.tscn has node UI/Root/DialoguePanel
+PASS  main.tscn has node UI/Root/DialoguePanel/Text
+PASS  main.tscn has node UI/Root/HUD/Label_lv
+PASS  main.tscn has node UI/Root/HUD/Label_xp
+PASS  main.tscn has node UI/Root/HUD/Label_coins
+PASS  main.tscn has node UI/Root/HUD/Label_potions
+PASS  main.tscn has node UI/Root/HUD/Label_soul
+PASS  main.tscn has node UI/Root/HUD/Label_hp
+PASS  main.gd looks up "World/Background"
+PASS  main.gd looks up "World/Ground"
+PASS  main.gd looks up "World/PlayerStart"
+PASS  main.gd looks up "TitleBackground"
+PASS  main.gd looks up "DialoguePanel"
+PASS  main.gd looks up "HealthBar"
+PASS  main.gd looks up "HPFill"
+PASS  area 0 node exists
+PASS  area 0 has 6 enemy markers  -> 6
+PASS  area 0 has Exit marker
+PASS  area 1 node exists
+PASS  area 1 has 7 enemy markers  -> 7
+PASS  area 1 has Exit marker
+PASS  area 2 node exists
+PASS  area 2 has 8 enemy markers  -> 8
+PASS  area 2 has Exit marker
+PASS  area 3 node exists
+PASS  area 3 has 9 enemy markers  -> 9
+PASS  area 3 has Exit marker
+PASS  area 4 node exists
+PASS  area 4 has 10 enemy markers  -> 10
+PASS  area 4 has Exit marker
+PASS  area 5 node exists
+PASS  area 5 has 11 enemy markers  -> 11
+PASS  area 5 has Exit marker
+PASS  every enemy marker kind exists in enemy.gd KINDS  -> []
+PASS  Grave King boss marker in area 5
+PASS  9 NPC/interactable markers (Echo, Guard, Lysa, Nino, Marlock, Miles, Shrine, Record, Key)  -> ['Grave Echo', 'Village Guard', 'Lysa', 'Niño the Merchant', 'Elder Marlock', 'Miles the Great', 'Memory Shrine', 'Ritual Record', 'Throne Key']
+PASS  8 memory markers (= the 8 fragments counted in the HUD)  -> 8
+PASS  main.gd reads the area markers
+PASS  every NPC marker has dialogue text
+PASS  brackets balanced in scripts/main.gd
+PASS  character scene undead_warrior: 51 frames inside the sheet  -> 51 regions
+PASS  character scene undead_warrior has AnimatedSprite2D "Animated"
+PASS  character scene lysa: 25 frames inside the sheet  -> 25 regions
+PASS  character scene lysa has AnimatedSprite2D "Animated"
+PASS  character scene miles: 13 frames inside the sheet  -> 13 regions
+PASS  character scene miles has AnimatedSprite2D "Animated"
+PASS  character scene elder_marlock: 24 frames inside the sheet  -> 24 regions
+PASS  character scene elder_marlock has AnimatedSprite2D "Animated"
+PASS  character scene nino: 24 frames inside the sheet  -> 24 regions
+PASS  character scene nino has AnimatedSprite2D "Animated"
+PASS  character scene village_guard: 24 frames inside the sheet  -> 24 regions
+PASS  character scene village_guard has AnimatedSprite2D "Animated"
+PASS  character scene skeleton: 32 frames inside the sheet  -> 32 regions
+PASS  character scene skeleton has AnimatedSprite2D "Animated"
+PASS  character scene zombie: 39 frames inside the sheet  -> 39 regions
+PASS  character scene zombie has AnimatedSprite2D "Animated"
+PASS  character scene slime: 41 frames inside the sheet  -> 41 regions
+PASS  character scene slime has AnimatedSprite2D "Animated"
+PASS  character scene ghoul: 36 frames inside the sheet  -> 36 regions
+PASS  character scene ghoul has AnimatedSprite2D "Animated"
+PASS  character scene bone_archer: 42 frames inside the sheet  -> 42 regions
+PASS  character scene bone_archer has AnimatedSprite2D "Animated"
+PASS  character scene wraith: 41 frames inside the sheet  -> 41 regions
+PASS  character scene wraith has AnimatedSprite2D "Animated"
+PASS  character scene undead_knight: 44 frames inside the sheet  -> 44 regions
+PASS  character scene undead_knight has AnimatedSprite2D "Animated"
+PASS  character scene necromancer: 32 frames inside the sheet  -> 32 regions
+PASS  character scene necromancer has AnimatedSprite2D "Animated"
+PASS  character scene grave_king: 41 frames inside the sheet  -> 41 regions
+PASS  character scene grave_king has AnimatedSprite2D "Animated"
+PASS  character scene grave_slime: 24 frames inside the sheet  -> 24 regions
+PASS  character scene grave_slime has AnimatedSprite2D "Animated"
+PASS  area 0 has Background node
+PASS  area 0 is visible in the editor
+PASS  area 0 has GroundLine + title
+PASS  area 1 has Background node
+PASS  area 1 is visible in the editor
+PASS  area 1 has GroundLine + title
+PASS  area 2 has Background node
+PASS  area 2 is visible in the editor
+PASS  area 2 has GroundLine + title
+PASS  area 3 has Background node
+PASS  area 3 is visible in the editor
+PASS  area 3 has GroundLine + title
+PASS  area 4 has Background node
+PASS  area 4 is visible in the editor
+PASS  area 4 has GroundLine + title
+PASS  area 5 has Background node
+PASS  area 5 is visible in the editor
+PASS  area 5 has GroundLine + title
+PASS  anim_sprite.gd reads character scenes
+PASS  brackets balanced in anim_sprite.gd
+PASS  background forgotten_graveyard is 1800x540  -> (1800, 540)
+PASS  background abandoned_village is 1800x540  -> (1800, 540)
+PASS  background dark_forest is 1800x540  -> (1800, 540)
+PASS  background underground_cave is 1800x540  -> (1800, 540)
+PASS  background cursed_castle is 1800x540  -> (1800, 540)
+PASS  background final_arena is 1800x540  -> (1800, 540)
+PASS  dialogue frame has transparency
+
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ambient_flyers.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/props/crow.tscn" id="2"]
+
+[node name="Crows" type="Node2D"]
+script = ExtResource("1")
+flyer_scene = ExtResource("2")
+counts = PackedInt32Array(5, 4, 6, 8, 6, 5)
+extra_per_width = 900.0
+layer_z = 4

@@ -1,0 +1,140 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/forgotten_graveyard.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/abandoned_village.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/dark_forest.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/underground_cave.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cursed_castle.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/final_arena.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/title_screen.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/loading_screen.png" id="8"]
+
+[node name="MapsGallery" type="Node2D"]
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 20
+offset_top = -60
+offset_right = 2400
+offset_bottom = -10
+theme_override_font_sizes/font_size = 18
+text = "MAP GALLERY - the six playable area backgrounds (1800x540 each, shown at 50%). Replace a PNG in assets/backgrounds/ (keep 1800x540) and the game uses it. Enemies, NPCs, memory pickups, exits and the ground of each area are editable markers in scenes/main.tscn > World > Areas."
+
+[node name="Map_forgotten_graveyard" type="Sprite2D" parent="."]
+position = Vector2(450, 135)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1")
+texture_filter = 1
+
+[node name="Title_forgotten_graveyard" type="Label" parent="."]
+offset_left = 250
+offset_top = 273
+offset_right = 650
+offset_bottom = 297
+theme_override_font_sizes/font_size = 16
+text = "Area 0 - Forgotten Graveyard"
+horizontal_alignment = 1
+
+[node name="Map_abandoned_village" type="Sprite2D" parent="."]
+position = Vector2(1410, 135)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2")
+texture_filter = 1
+
+[node name="Title_abandoned_village" type="Label" parent="."]
+offset_left = 1210
+offset_top = 273
+offset_right = 1610
+offset_bottom = 297
+theme_override_font_sizes/font_size = 16
+text = "Area 1 - Abandoned Village"
+horizontal_alignment = 1
+
+[node name="Map_dark_forest" type="Sprite2D" parent="."]
+position = Vector2(450, 475)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3")
+texture_filter = 1
+
+[node name="Title_dark_forest" type="Label" parent="."]
+offset_left = 250
+offset_top = 613
+offset_right = 650
+offset_bottom = 637
+theme_override_font_sizes/font_size = 16
+text = "Area 2 - Dark Forest"
+horizontal_alignment = 1
+
+[node name="Map_underground_cave" type="Sprite2D" parent="."]
+position = Vector2(1410, 475)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4")
+texture_filter = 1
+
+[node name="Title_underground_cave" type="Label" parent="."]
+offset_left = 1210
+offset_top = 613
+offset_right = 1610
+offset_bottom = 637
+theme_override_font_sizes/font_size = 16
+text = "Area 3 - Underground Cave"
+horizontal_alignment = 1
+
+[node name="Map_cursed_castle" type="Sprite2D" parent="."]
+position = Vector2(450, 815)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5")
+texture_filter = 1
+
+[node name="Title_cursed_castle" type="Label" parent="."]
+offset_left = 250
+offset_top = 953
+offset_right = 650
+offset_bottom = 977
+theme_override_font_sizes/font_size = 16
+text = "Area 4 - Cursed Castle"
+horizontal_alignment = 1
+
+[node name="Map_final_arena" type="Sprite2D" parent="."]
+position = Vector2(1410, 815)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6")
+texture_filter = 1
+
+[node name="Title_final_arena" type="Label" parent="."]
+offset_left = 1210
+offset_top = 953
+offset_right = 1610
+offset_bottom = 977
+theme_override_font_sizes/font_size = 16
+text = "Area 5 - Final Arena"
+horizontal_alignment = 1
+
+[node name="TitleScreen" type="Sprite2D" parent="."]
+position = Vector2(2410, 135)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("7")
+texture_filter = 1
+
+[node name="Title_TitleScreen" type="Label" parent="."]
+offset_left = 2210
+offset_top = 273
+offset_right = 2610
+offset_bottom = 297
+theme_override_font_sizes/font_size = 14
+text = "Title screen (1920x1080 at 25%)"
+horizontal_alignment = 1
+
+[node name="LoadingScreen" type="Sprite2D" parent="."]
+position = Vector2(2410, 475)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8")
+texture_filter = 1
+
+[node name="Title_LoadingScreen" type="Label" parent="."]
+offset_left = 2210
+offset_top = 613
+offset_right = 2610
+offset_bottom = 637
+theme_override_font_sizes/font_size = 14
+text = "Loading screen"
+horizontal_alignment = 1

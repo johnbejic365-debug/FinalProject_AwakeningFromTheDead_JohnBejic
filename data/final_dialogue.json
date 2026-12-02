@@ -1,0 +1,24 @@
+{
+  "_help": "FINAL SCENE: the talk between the Undead Warrior and Elder Marlock after the Grave King falls. Edit the text, save, press F5. Each entry in \"lines\" is one dialogue box (player presses E or clicks to continue). Add as many as you like, in any order, by copying a { ... } block and putting a comma between blocks. \"speaker\" is the name shown before the text. Elder Marlock moves his mouth when the speaker name contains 'Marlock'; any other speaker (for example \"Undead Warrior\") is the warrior talking. If this file is deleted or broken, the built-in lines are used.",
+  "lines": [
+    {
+      "speaker": "Elder Marlock",
+      "text": "You did it, warrior. The Grave King has fallen, and his ritual falls with him."
+    },
+    {
+      "speaker": "Elder Marlock",
+      "text": "The souls he bound are free at last. The curse that chained you to this world is broken."
+    },
+    {
+      "speaker": "Elder Marlock",
+      "text": "You carried the burden of the dead further than anyone could ask. Your duty is done."
+    },
+    {
+      "speaker": "Elder Marlock",
+      "text": "Rest now, brave one. You may finally rest in peace."
+    }
+  ],
+  "card_title": "Rest In Peace",
+  "card_text_all_memories": "You break the resurrection ritual. The trapped souls are freed, the curse fades, the truth is remembered, and at last you rest.",
+  "card_text_some_memories": "You break the resurrection ritual. Some memories stay lost, but the trapped souls are freed, the curse fades, and at last you rest."
+}

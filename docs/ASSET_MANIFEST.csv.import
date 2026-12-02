@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cgcoynlyh6kph"
+
+[deps]
+
+files=["res://docs/ASSET_MANIFEST.pixels.translation", "res://docs/ASSET_MANIFEST.bytes.translation", "res://docs/ASSET_MANIFEST.sha256.translation", "res://docs/ASSET_MANIFEST.what the repo shows.translation", "res://docs/ASSET_MANIFEST.edit with.translation"]
+
+source_file="res://docs/ASSET_MANIFEST.csv"
+dest_files=["res://docs/ASSET_MANIFEST.pixels.translation", "res://docs/ASSET_MANIFEST.bytes.translation", "res://docs/ASSET_MANIFEST.sha256.translation", "res://docs/ASSET_MANIFEST.what the repo shows.translation", "res://docs/ASSET_MANIFEST.edit with.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
